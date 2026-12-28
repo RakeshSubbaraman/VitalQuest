@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>VitalQuest — Fitness, Macros & Discipline Tracker</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <!-- Optional Firebase Compat SDKs (only activate once FIREBASE_CONFIG is filled in) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -26,28 +25,18 @@
       --radius: 16px;
       --nav-h: 68px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: calc(var(--nav-h) + 28px);
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + 28px); min-height: 100vh;
     }
-
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
     .hidden { display: none !important; }
-
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--surface-2);
-      padding: 12px 16px;
+      background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--surface-2); padding: 12px 16px;
     }
     .header-inner {
       max-width: 680px; margin: 0 auto;
@@ -62,22 +51,15 @@
     .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700;
-      background: var(--surface-2); color: var(--muted);
-      border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     }
-    .pill.emerald { background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-    .pill.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .pill.sky { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
-
-    /* Cards & Layout */
+    .pill.emerald { background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .pill.amber { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    .pill.sky { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--surface-2);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--surface-2);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
     }
     .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -86,12 +68,9 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 480px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-
     .muted { color: var(--muted); font-size: 12px; }
     .small { font-size: 12px; }
     .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-
-    /* Inputs & Buttons */
     label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
     input, select, textarea {
       width: 100%; background: var(--bg); color: var(--text);
@@ -100,7 +79,6 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
     textarea { resize: vertical; min-height: 70px; }
-
     button {
       font-family: inherit; font-weight: 700; font-size: 13px;
       border-radius: 10px; border: none; cursor: pointer;
@@ -111,7 +89,7 @@
     .btn-primary { background: var(--emerald); color: #020617; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-sky { background: var(--sky); color: #020617; }
-    .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-danger { background: rgba(244,63,94,0.15); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-full { width: 100%; }
     .help-btn {
@@ -120,38 +98,23 @@
       font-size: 11px; font-weight: 800; background: var(--surface-2);
       color: var(--sky); border: 1px solid var(--border); margin-left: 4px;
     }
-
-    /* Sub-tabs */
     .subtabs {
       display: flex; gap: 6px; padding: 4px;
       background: var(--surface); border: 1px solid var(--surface-2);
       border-radius: 12px; margin-bottom: 14px;
     }
-    .subtab {
-      flex: 1; padding: 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
-      background: transparent; color: var(--muted);
-    }
+    .subtab { flex: 1; padding: 8px; border-radius: 9px; font-size: 12px; font-weight: 700; background: transparent; color: var(--muted); }
     .subtab.active { background: var(--emerald); color: #020617; }
-
-    /* Progress Bars */
     .bar-bg { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    /* Stat Tile */
-    .stat-tile {
-      background: var(--bg); border: 1px solid var(--surface-2);
-      border-radius: 12px; padding: 10px 12px;
-    }
-
-    /* List Items */
+    .stat-tile { background: var(--bg); border: 1px solid var(--surface-2); border-radius: 12px; padding: 10px 12px; }
     .list-item {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; background: var(--bg);
-      border: 1px solid var(--surface-2); border-radius: 12px; margin-bottom: 8px;
+      padding: 10px 12px; background: var(--bg); border: 1px solid var(--surface-2); border-radius: 12px; margin-bottom: 8px;
     }
     .list-item-title { font-size: 13px; font-weight: 700; }
     .habit-item { cursor: pointer; align-items: center; }
-    .habit-item.done { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.06); }
+    .habit-item.done { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.06); }
     .habit-item.done .list-item-title { text-decoration: line-through; color: var(--muted); }
     .checkbox {
       width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
@@ -159,15 +122,8 @@
       font-size: 12px; font-weight: 900; color: #020617;
     }
     .habit-item.done .checkbox { background: var(--emerald); border-color: var(--emerald); }
-
-    /* Mood Scale */
-    .mood-btn {
-      flex: 1; padding: 8px 4px; background: var(--bg);
-      border: 1px solid var(--surface-2); color: var(--muted); border-radius: 10px; font-size: 13px;
-    }
+    .mood-btn { flex: 1; padding: 8px 4px; background: var(--bg); border: 1px solid var(--surface-2); color: var(--muted); border-radius: 10px; font-size: 13px; }
     .mood-btn.active { border-color: var(--emerald); background: var(--emerald-dim); color: var(--text); }
-
-    /* Calendar Grid */
     .cal-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .cal-cell {
@@ -180,14 +136,10 @@
     .cal-cell.selected { border-color: var(--emerald); background: var(--emerald-dim); }
     .dots { display: flex; gap: 3px; height: 6px; align-items: center; }
     .dot { width: 5px; height: 5px; border-radius: 50%; }
-
-    /* Bottom Navigation */
     nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      height: var(--nav-h); background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px); border-top: 1px solid var(--surface-2);
-      display: flex; justify-content: space-around; align-items: center;
-      max-width: 100%; padding: 0 8px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; height: var(--nav-h);
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--surface-2); display: flex; justify-content: space-around; align-items: center; padding: 0 8px;
     }
     .nav-btn {
       flex: 1; max-width: 140px; background: transparent; color: var(--muted);
@@ -196,55 +148,40 @@
     }
     .nav-btn .ico { font-size: 18px; line-height: 1; }
     .nav-btn.active { color: var(--emerald); }
-
-    /* Floating Action Button (+) */
     .fab {
       position: fixed; right: 18px; bottom: calc(var(--nav-h) + 16px); z-index: 35;
       width: 52px; height: 52px; border-radius: 50%;
       background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #020617; font-size: 28px; font-weight: 400;
-      display: grid; place-items: center;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
-      padding: 0;
+      color: #020617; font-size: 28px; font-weight: 400; display: grid; place-items: center;
+      box-shadow: 0 8px 24px rgba(16,185,129,0.35); padding: 0;
     }
-
-    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,0.82); backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
       width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
     }
-
-    /* Toast */
     #toast {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 80;
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
       padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.25s; pointer-events: none; opacity: 0;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); transition: opacity 0.25s; pointer-events: none; opacity: 0;
     }
     #toast.show { opacity: 1; }
     #toast.success { border-color: var(--emerald); color: #6ee7b7; }
     #toast.error { border-color: var(--rose); color: #fda4af; }
-
-    /* Chart wrapper */
     .chart-box { position: relative; height: 190px; width: 100%; margin-top: 8px; }
     .badge-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      background: var(--bg); border: 1px solid var(--surface-2); color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--surface-2); color: var(--muted);
     }
-    .badge-chip.unlocked { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.08); }
+    .badge-chip.unlocked { border-color: rgba(245,158,11,0.45); color: #fcd34d; background: rgba(245,158,11,0.08); }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -261,17 +198,14 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
-
-    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard">
       <div class="subtabs">
         <button class="subtab active" id="subtab-dash-today" onclick="switchDashSubtab('today')">Today</button>
         <button class="subtab" id="subtab-dash-history" onclick="switchDashSubtab('history')">History & Calendar</button>
       </div>
 
-      <!-- Today Subtab -->
       <div id="dash-sub-today">
         <div class="card">
           <div class="row" style="margin-bottom:10px;">
@@ -301,7 +235,6 @@
           </div>
         </div>
 
-        <!-- XP Bar -->
         <div class="card">
           <div class="row">
             <div>
@@ -313,7 +246,6 @@
           <div class="bar-bg"><div class="bar-fill" id="dashXpBar" style="width:0%; background:linear-gradient(90deg, var(--emerald), var(--sky));"></div></div>
         </div>
 
-        <!-- Mood Check-In -->
         <div class="card">
           <div class="card-title">How do you feel today? <span class="muted" id="moodStatusText"></span></div>
           <div class="row" style="gap:6px;">
@@ -325,7 +257,6 @@
           </div>
         </div>
 
-        <!-- On-Demand AI Coach -->
         <div class="card">
           <div class="card-title">Next Moves Coach <span class="pill sky">On-Demand AI</span></div>
           <p class="muted" style="margin-bottom:10px;">No data is sent to Gemini until you click one of the buttons below.</p>
@@ -338,15 +269,14 @@
         </div>
       </div>
 
-      <!-- History & Calendar Subtab -->
       <div id="dash-sub-history" class="hidden">
         <div class="card">
           <div class="row" style="margin-bottom:10px;">
             <div style="font-weight:700; font-size:14px;">Target Achievements</div>
             <div class="row-wrap">
-              <button class="btn-secondary btn-sm" id="rng-7" onclick="setHistoryRange(7)">7D</button>
-              <button class="btn-secondary btn-sm" id="rng-30" onclick="setHistoryRange(30)">30D</button>
-              <button class="btn-secondary btn-sm" id="rng-all" onclick="setHistoryRange(999)">All</button>
+              <button class="btn-secondary btn-sm" onclick="setHistoryRange(7)">7D</button>
+              <button class="btn-secondary btn-sm" onclick="setHistoryRange(30)">30D</button>
+              <button class="btn-secondary btn-sm" onclick="setHistoryRange(999)">All</button>
             </div>
           </div>
           <div class="grid-4">
@@ -360,7 +290,6 @@
           </div>
         </div>
 
-        <!-- Monthly Calendar -->
         <div class="card">
           <div class="row" style="margin-bottom:10px;">
             <button class="btn-secondary btn-sm" onclick="shiftMonth(-1)">‹</button>
@@ -377,14 +306,13 @@
           <div id="calDayDetail" class="stat-tile" style="margin-top:12px;"></div>
         </div>
 
-        <!-- Charts -->
         <div class="card"><div class="card-title">Weight Trend (kg)</div><div class="chart-box"><canvas id="chartWeight"></canvas></div></div>
         <div class="card"><div class="card-title">Daily Calories vs. Target</div><div class="chart-box"><canvas id="chartCal"></canvas></div></div>
         <div class="card"><div class="card-title">Daily Protein vs. Target (g)</div><div class="chart-box"><canvas id="chartPro"></canvas></div></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: FOOD ==================== -->
+    <!-- TAB 2: FOOD -->
     <section id="tab-food" class="hidden">
       <div class="subtabs">
         <button class="subtab active" id="subtab-food-log" onclick="switchFoodSubtab('log')">Log & Meals</button>
@@ -392,7 +320,6 @@
         <button class="subtab" id="subtab-food-saved" onclick="switchFoodSubtab('saved')">Saved Foods</button>
       </div>
 
-      <!-- Log & Meals Subtab -->
       <div id="food-sub-log">
         <div class="card">
           <div class="card-title">Log a Meal</div>
@@ -400,3 +327,1035 @@
             <div><label>Date</label><input type="date" id="foodDate" /></div>
             <div><label>Time</label><input type="time" id="foodTime" /></div>
           </div>
+          <label>What did you eat? (comma separated)</label>
+          <textarea id="foodRawInput" placeholder="e.g., 2 boiled eggs, 1 masala dosa, 100ml black coffee"></textarea>
+          <div class="grid-2" style="margin-top:10px;">
+            <button class="btn-secondary" onclick="parseFoodLocally()">Parse Offline (0 AI)</button>
+            <button class="btn-sky" id="btnFetchAiNutrition" onclick="fetchNutritionViaAI()">Fetch via AI (Auto-Save)</button>
+          </div>
+          <div id="foodPreviewBox" class="stat-tile hidden" style="margin-top:12px;">
+            <div class="muted" id="parsedItemsSummary" style="margin-bottom:8px;"></div>
+            <div class="grid-4" style="margin-bottom:8px;">
+              <div><label>kcal</label><input type="number" id="prevCal" /></div>
+              <div><label>Pro (g)</label><input type="number" step="0.1" id="prevPro" /></div>
+              <div><label>Carb (g)</label><input type="number" step="0.1" id="prevCarb" /></div>
+              <div><label>Fat (g)</label><input type="number" step="0.1" id="prevFat" /></div>
+            </div>
+            <details style="margin-bottom:10px;">
+              <summary class="muted" style="cursor:pointer; font-weight:700;">Edit Micronutrients (optional)</summary>
+              <div class="grid-3" style="margin-top:8px;">
+                <div><label>Fiber g</label><input type="number" step="0.1" id="prevFiber" /></div>
+                <div><label>Calcium mg</label><input type="number" id="prevCalcium" /></div>
+                <div><label>Iron mg</label><input type="number" step="0.1" id="prevIron" /></div>
+                <div><label>Vit C mg</label><input type="number" step="0.1" id="prevVitC" /></div>
+                <div><label>Vit D mcg</label><input type="number" step="0.1" id="prevVitD" /></div>
+                <div><label>Vit B12 mcg</label><input type="number" step="0.1" id="prevVitB12" /></div>
+                <div><label>Potas mg</label><input type="number" id="prevPotas" /></div>
+                <div><label>Mag mg</label><input type="number" id="prevMag" /></div>
+                <div><label>Zinc mg</label><input type="number" step="0.1" id="prevZinc" /></div>
+                <div><label>Folate mcg</label><input type="number" id="prevFolate" /></div>
+              </div>
+            </details>
+            <button class="btn-primary btn-full" onclick="saveFoodLog()">Save Meal Log (+15 XP)</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-title">Logged Meals</div><div id="foodLogList"></div></div>
+      </div>
+
+      <div id="food-sub-micros" class="hidden">
+        <div class="card">
+          <div class="card-title">Today's Micronutrients</div>
+          <p class="muted" style="margin-bottom:12px;">Tracked against general adult daily reference intakes.</p>
+          <div id="microsList"></div>
+        </div>
+      </div>
+
+      <div id="food-sub-saved" class="hidden">
+        <div class="card">
+          <div class="card-title">Saved Foods Database <span class="pill sky" id="customFoodCount">0 custom</span></div>
+          <p class="muted" style="margin-bottom:10px;">AI-fetched foods auto-save here for permanent offline parsing.</p>
+          <input type="text" id="savedFoodSearch" placeholder="Search saved or built-in foods..." oninput="renderSavedFoods()" style="margin-bottom:10px;" />
+          <details style="margin-bottom:12px;">
+            <summary class="btn-secondary btn-sm" style="display:inline-block; cursor:pointer;">+ Manually Add Custom Food</summary>
+            <div class="stat-tile" style="margin-top:8px;">
+              <div class="grid-2" style="margin-bottom:6px;">
+                <div><label>Name</label><input type="text" id="cfName" placeholder="e.g., Whey Scoop" /></div>
+                <div><label>Unit</label><input type="text" id="cfUnit" placeholder="1 scoop / 100g" /></div>
+              </div>
+              <div class="grid-4" style="margin-bottom:8px;">
+                <div><label>kcal</label><input type="number" id="cfCal" /></div>
+                <div><label>Pro g</label><input type="number" step="0.1" id="cfPro" /></div>
+                <div><label>Carb g</label><input type="number" step="0.1" id="cfCarb" /></div>
+                <div><label>Fat g</label><input type="number" step="0.1" id="cfFat" /></div>
+              </div>
+              <button class="btn-primary btn-sm" onclick="addManualCustomFood()">Save Food</button>
+            </div>
+          </details>
+          <div class="muted" style="font-weight:700; margin-bottom:6px;">Your Custom & AI-Saved Foods</div>
+          <div id="customFoodList" style="margin-bottom:12px;"></div>
+          <details>
+            <summary class="muted" style="cursor:pointer; font-weight:700;">Built-in Starter FOOD_DB (<span id="builtinFoodCount">0</span> staples)</summary>
+            <div id="builtinFoodList" style="margin-top:8px;"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORKOUT -->
+    <section id="tab-workout" class="hidden">
+      <div class="subtabs">
+        <button class="subtab active" id="subtab-work-log" onclick="switchWorkSubtab('log')">Log Workout</button>
+        <button class="subtab" id="subtab-work-disc" onclick="switchWorkSubtab('disc')">Discipline & Routine</button>
+      </div>
+      <div id="work-sub-log">
+        <div class="card">
+          <div class="card-title">Log a Workout</div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label>Date</label><input type="date" id="workDate" /></div>
+            <div><label>Time</label><input type="time" id="workTime" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label>Activity Type</label>
+              <select id="workType">
+                <option value="Walking">Walking</option>
+                <option value="Running / Jogging">Running / Jogging</option>
+                <option value="Strength Training">Strength Training</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Badminton / Sports">Badminton / Sports</option>
+                <option value="Yoga / Mobility">Yoga / Mobility</option>
+              </select>
+            </div>
+            <div><label>Duration (mins)</label><input type="number" id="workDur" value="30" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div><label>Est. Burn (kcal)</label><input type="number" id="workBurn" value="180" /></div>
+            <div><label>Notes (optional)</label><input type="text" id="workNotes" placeholder="e.g., 3.5 km park loop" /></div>
+          </div>
+          <button class="btn-primary btn-full" onclick="saveWorkoutLog()">Save Workout (+25 XP)</button>
+        </div>
+        <div class="card"><div class="card-title">Workout History</div><div id="workoutLogList"></div></div>
+      </div>
+      <div id="work-sub-disc" class="hidden">
+        <div class="card">
+          <div class="card-title">Daily Discipline Checklist <button class="btn-secondary btn-sm" onclick="resetHabitsToday()">Reset Today</button></div>
+          <div id="habitList"></div>
+          <div class="row" style="margin-top:10px;">
+            <input type="text" id="newHabitInput" placeholder="Add a new daily habit..." />
+            <button class="btn-primary" onclick="addHabit()">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
+    <section id="tab-profile" class="hidden">
+      <div class="card"><div class="card-title">Achievements & Badges</div><div class="row-wrap" id="badgeList"></div></div>
+      <div class="card">
+        <div class="card-title">Body Stats & Goal Targets</div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div><label>Name</label><input type="text" id="setName" placeholder="Athlete" /></div>
+          <div><label>Gender</label><select id="setGender"><option value="male">Male</option><option value="female">Female</option></select></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div><label>Age</label><input type="number" id="setAge" /></div>
+          <div><label>Height (cm)</label><input type="number" id="setHeight" /></div>
+          <div><label>Weight (kg)</label><input type="number" step="0.1" id="setWeight" /></div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>Daily Activity Level</label>
+          <select id="setActivity">
+            <option value="1.2">Sedentary (desk job, little exercise)</option>
+            <option value="1.375">Lightly Active (1–3 days/wk)</option>
+            <option value="1.55">Moderately Active (3–5 days/wk)</option>
+            <option value="1.725">Very Active (6–7 days/wk)</option>
+          </select>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>Primary Goal</label>
+          <select id="setGoal" onchange="toggleSetRecompSlider()">
+            <option value="recomp">Body Recomposition (TDEE − 250 kcal, high protein)</option>
+            <option value="fat_loss">Fat Loss (TDEE − 450 kcal, ~1.8 g/kg protein)</option>
+            <option value="maintain">Maintain (TDEE, ~1.4 g/kg protein)</option>
+            <option value="muscle_gain">Lean Muscle Gain (TDEE + 250 kcal, ~1.8 g/kg protein)</option>
+          </select>
+        </div>
+        <div id="setRecompProteinWrap" style="margin-bottom:10px;">
+          <label>Recomp Protein Ratio: <span id="setRecompRatioVal">1.8</span> g/kg <button type="button" class="help-btn" onclick="openRecompHelp('set')">?</button></label>
+          <input type="range" id="setRecompRatio" min="1.6" max="2.2" step="0.1" value="1.8" oninput="document.getElementById('setRecompRatioVal').textContent=Number(this.value).toFixed(1)" />
+        </div>
+        <button class="btn-primary btn-full" onclick="saveProfileAndRecalc()">Save & Recalculate Targets</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Cloud Sync & Gemini API Key</div>
+        <label>Gemini API Key (BYOK — stored locally/private)</label>
+        <input type="password" id="setApiKey" placeholder="AIza..." style="margin-bottom:8px;" />
+        <button class="btn-sky btn-full" onclick="saveApiKey()" style="margin-bottom:10px;">Save API Key</button>
+        <div class="grid-2">
+          <button class="btn-secondary" id="btnGoogleAuth" onclick="triggerGoogleSignIn()">Google Sign-In</button>
+          <button class="btn-secondary" onclick="signOutUser()" id="btnSignOut" style="display:none;">Sign Out</button>
+        </div>
+        <p class="muted" id="authStatusNote" style="margin-top:6px;">Paste your Firebase config in index.html to enable live cloud sync.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Data & Backup</div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn-secondary" onclick="exportJSON()">Export JSON</button>
+          <button class="btn-secondary" onclick="document.getElementById('importFile').click()">Import JSON</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
+        <div class="grid-2">
+          <button class="btn-secondary btn-sm" onclick="openSetupWizard()">Re-run Setup Wizard</button>
+          <button class="btn-danger btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" id="fabBtn" onclick="openQuickAdd()" aria-label="Quick Add">+</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span><span>Dashboard</span></button>
+    <button class="nav-btn" id="nav-food" onclick="switchTab('food')"><span class="ico">🍽</span><span>Food</span></button>
+    <button class="nav-btn" id="nav-workout" onclick="switchTab('workout')"><span class="ico">💪</span><span>Workout</span></button>
+    <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="ico">⚙️</span><span>Profile</span></button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="setupWizard">
+    <div class="modal">
+      <div class="row" style="margin-bottom:12px;">
+        <h2 style="font-size:18px;">Welcome to VitalQuest</h2>
+        <span class="pill emerald" id="wizStepLabel">Step 1 / 3</span>
+      </div>
+      <div id="wiz-step-1">
+        <p class="muted" style="margin-bottom:12px;">Track calories, macros, micronutrients, workouts, and daily discipline — private and offline-first.</p>
+        <button class="btn-sky btn-full" onclick="triggerGoogleSignIn()" style="margin-bottom:8px;">Sign in with Google (Cloud Sync)</button>
+        <button class="btn-secondary btn-full" onclick="wizGo(2)">Continue in Local Mode</button>
+      </div>
+      <div id="wiz-step-2" class="hidden">
+        <p class="muted" style="margin-bottom:10px;">Optional: paste your free Google AI Studio Gemini API key to enable auto-cached AI nutrition lookup and on-demand coaching.</p>
+        <label>Gemini API Key (optional)</label>
+        <input type="password" id="wizApiKey" placeholder="AIza..." style="margin-bottom:12px;" />
+        <div class="grid-2">
+          <button class="btn-secondary" onclick="wizGo(1)">Back</button>
+          <button class="btn-primary" onclick="wizGo(3)">Next</button>
+        </div>
+      </div>
+      <div id="wiz-step-3" class="hidden">
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div><label>Gender</label><select id="wizGender" onchange="previewWizardCalc()"><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div><label>Age</label><input type="number" id="wizAge" value="25" oninput="previewWizardCalc()" /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div><label>Height (cm)</label><input type="number" id="wizHeight" value="170" oninput="previewWizardCalc()" /></div>
+          <div><label>Weight (kg)</label><input type="number" step="0.1" id="wizWeight" value="70" oninput="previewWizardCalc()" /></div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>Activity Level</label>
+          <select id="wizActivity" onchange="previewWizardCalc()">
+            <option value="1.2">Sedentary</option>
+            <option value="1.375">Lightly Active</option>
+            <option value="1.55" selected>Moderately Active</option>
+            <option value="1.725">Very Active</option>
+          </select>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>Primary Goal</label>
+          <select id="wizGoal" onchange="previewWizardCalc()">
+            <option value="recomp" selected>Body Recomposition (TDEE − 250)</option>
+            <option value="fat_loss">Fat Loss (TDEE − 450)</option>
+            <option value="maintain">Maintain (TDEE)</option>
+            <option value="muscle_gain">Lean Muscle Gain (TDEE + 250)</option>
+          </select>
+        </div>
+        <div id="wizRecompProteinWrap" style="margin-bottom:10px;">
+          <label>Recomp Protein Ratio: <span id="wizRecompRatioVal">1.8</span> g/kg <button type="button" class="help-btn" onclick="openRecompHelp('wiz')">?</button></label>
+          <input type="range" id="wizRecompRatio" min="1.6" max="2.2" step="0.1" value="1.8" oninput="previewWizardCalc()" />
+        </div>
+        <div class="grid-4 stat-tile" style="margin-bottom:12px; text-align:center;">
+          <div><div class="muted">BMR</div><strong id="wizPrevBmr">0</strong></div>
+          <div><div class="muted">TDEE</div><strong id="wizPrevTdee">0</strong></div>
+          <div><div class="muted">Target</div><strong id="wizPrevTarget" style="color:var(--emerald);">0</strong></div>
+          <div><div class="muted">Protein</div><strong id="wizPrevProtein" style="color:var(--sky);">0</strong>g</div>
+        </div>
+        <div class="grid-2">
+          <button class="btn-secondary" onclick="wizGo(2)">Back</button>
+          <button class="btn-primary" onclick="completeWizard()">Start Tracking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="quickAddModal" onclick="if(event.target===this) closeQuickAdd()">
+    <div class="modal">
+      <div class="card-title">Quick Add <button class="btn-secondary btn-sm" onclick="closeQuickAdd()">✕</button></div>
+      <div id="qa-menu" class="grid-3">
+        <button class="btn-secondary" style="padding:16px 8px;" onclick="qaGo('food')">🍽<br>Log Food</button>
+        <button class="btn-secondary" style="padding:16px 8px;" onclick="qaGo('workout')">💪<br>Log Workout</button>
+        <button class="btn-secondary" style="padding:16px 8px;" onclick="qaGo('weight')">⚖️<br>Update Weight</button>
+      </div>
+      <div id="qa-weight" class="hidden" style="margin-top:12px;">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><label>Date</label><input type="date" id="qaWeightDate" /></div>
+          <div><label>New Weight (kg)</label><input type="number" step="0.1" id="qaWeightVal" /></div>
+        </div>
+        <button class="btn-primary btn-full" onclick="saveQuickWeight()">Save Weight (+10 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="recompHelpModal" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="modal">
+      <div class="card-title">Body Recomposition Protein Guide <button class="btn-secondary btn-sm" onclick="document.getElementById('recompHelpModal').classList.add('hidden')">✕</button></div>
+      <p class="small" style="color:var(--muted); margin-bottom:10px;">
+        Body recomposition pairs a modest calorie deficit (~200–300 kcal below TDEE) with higher protein so you retain or build lean tissue while losing fat. A common range is <strong>1.6–2.2 g per kg</strong> of body weight:
+      </p>
+      <div id="recompHelpExamples" class="stat-tile small" style="line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const STORAGE_KEY = "vitalquest_v2_state";
+    let firebaseReady = false, authUser = null, dbRef = null, activeTab = "dashboard";
+    let calCursor = new Date(), selectedDate = todayISO(), historyRange = 14, charts = {};
+
+    const MICRO_TARGETS = [
+      { key: "fiber", label: "Fiber", unit: "g", target: 30, color: "#10b981" },
+      { key: "calcium", label: "Calcium", unit: "mg", target: 1000, color: "#38bdf8" },
+      { key: "iron", label: "Iron", unit: "mg", target: 17, color: "#f43f5e" },
+      { key: "vitC", label: "Vitamin C", unit: "mg", target: 90, color: "#84cc16" },
+      { key: "vitD", label: "Vitamin D", unit: "mcg", target: 15, color: "#f59e0b" },
+      { key: "vitB12", label: "Vitamin B12", unit: "mcg", target: 2.4, color: "#a855f7" },
+      { key: "potas", label: "Potassium", unit: "mg", target: 3400, color: "#06b6d4" },
+      { key: "mag", label: "Magnesium", unit: "mg", target: 400, color: "#14b8a6" },
+      { key: "zinc", label: "Zinc", unit: "mg", target: 11, color: "#6366f1" },
+      { key: "folate", label: "Folate", unit: "mcg", target: 400, color: "#ec4899" }
+    ];
+
+    const FOOD_DB = [
+      { name: "Boiled Egg", keys: ["boiled egg", "egg"], unit: "count", unitLabel: "1 egg", cal: 78, pro: 6.3, carb: 0.6, fat: 5.3, fiber: 0, calcium: 25, iron: 0.9, vitC: 0, vitD: 1.1, vitB12: 0.6, potas: 63, mag: 5, zinc: 0.6, folate: 22 },
+      { name: "Masala Omelette", keys: ["masala omelette", "omelette", "omelet"], unit: "count", unitLabel: "1 omelette", cal: 154, pro: 11, carb: 2, fat: 11.5, fiber: 0.5, calcium: 55, iron: 1.5, vitC: 4, vitD: 1.8, vitB12: 0.9, potas: 140, mag: 12, zinc: 1.1, folate: 35 },
+      { name: "Idli", keys: ["idli"], unit: "count", unitLabel: "1 idli", cal: 58, pro: 2, carb: 12, fat: 0.2, fiber: 0.8, calcium: 12, iron: 0.4, vitC: 0, vitD: 0, vitB12: 0, potas: 45, mag: 14, zinc: 0.3, folate: 10 },
+      { name: "Masala Dosa", keys: ["masala dosa"], unit: "count", unitLabel: "1 dosa", cal: 280, pro: 5.5, carb: 42, fat: 10, fiber: 3.2, calcium: 30, iron: 1.4, vitC: 8, vitD: 0, vitB12: 0, potas: 310, mag: 32, zinc: 0.6, folate: 28 },
+      { name: "Set Dosa", keys: ["set dosa"], unit: "count", unitLabel: "1 dosa", cal: 135, pro: 3.2, carb: 24, fat: 2.8, fiber: 1.2, calcium: 18, iron: 0.7, vitC: 0, vitD: 0, vitB12: 0, potas: 85, mag: 18, zinc: 0.4, folate: 15 },
+      { name: "Rava Dosa", keys: ["rava dosa"], unit: "count", unitLabel: "1 dosa", cal: 185, pro: 4, carb: 28, fat: 6, fiber: 1.5, calcium: 20, iron: 0.8, vitC: 1, vitD: 0, vitB12: 0, potas: 70, mag: 18, zinc: 0.5, folate: 14 },
+      { name: "Ragi Dosa", keys: ["ragi dosa"], unit: "count", unitLabel: "1 dosa", cal: 155, pro: 4, carb: 26, fat: 3.8, fiber: 4.5, calcium: 140, iron: 1.8, vitC: 0, vitD: 0, vitB12: 0, potas: 195, mag: 58, zinc: 0.9, folate: 18 },
+      { name: "Ragi Mudde", keys: ["ragi mudde", "ragi ball", "mudde"], unit: "count", unitLabel: "1 ball", cal: 200, pro: 4.5, carb: 44, fat: 0.8, fiber: 6.5, calcium: 210, iron: 2.3, vitC: 0, vitD: 0, vitB12: 0, potas: 245, mag: 82, zinc: 1.3, folate: 12 },
+      { name: "Curd Rice", keys: ["curd rice"], unit: "count", unitLabel: "1 bowl", cal: 230, pro: 6, carb: 36, fat: 6.5, fiber: 1.2, calcium: 140, iron: 0.6, vitC: 1, vitD: 0.2, vitB12: 0.4, potas: 180, mag: 25, zinc: 0.8, folate: 14 },
+      { name: "Rice Bath", keys: ["rice bath", "bisi bele", "pulao"], unit: "count", unitLabel: "1 bowl", cal: 270, pro: 5.5, carb: 44, fat: 8, fiber: 3, calcium: 35, iron: 1.3, vitC: 6, vitD: 0, vitB12: 0, potas: 210, mag: 32, zinc: 0.7, folate: 25 },
+      { name: "Dal", keys: ["dal", "sambar"], unit: "count", unitLabel: "1 bowl", cal: 150, pro: 8.5, carb: 22, fat: 3.5, fiber: 5.5, calcium: 35, iron: 2.2, vitC: 3, vitD: 0, vitB12: 0, potas: 310, mag: 45, zinc: 1.0, folate: 95 },
+      { name: "Soya Chunks", keys: ["soya chunk", "soya"], unit: "100g", unitLabel: "100g dry", cal: 345, pro: 52, carb: 33, fat: 0.5, fiber: 13, calcium: 350, iron: 10.4, vitC: 0, vitD: 0, vitB12: 0, potas: 1700, mag: 280, zinc: 4.8, folate: 205 },
+      { name: "Paneer", keys: ["paneer"], unit: "100g", unitLabel: "100g", cal: 265, pro: 18, carb: 1.2, fat: 21, fiber: 0, calcium: 480, iron: 0.2, vitC: 0, vitD: 0.4, vitB12: 0.8, potas: 100, mag: 20, zinc: 2.1, folate: 10 },
+      { name: "Oats", keys: ["oats"], unit: "100g", unitLabel: "100g dry", cal: 389, pro: 16.9, carb: 66, fat: 6.9, fiber: 10.6, calcium: 54, iron: 4.7, vitC: 0, vitD: 0, vitB12: 0, potas: 429, mag: 177, zinc: 4.0, folate: 56 },
+      { name: "Black Coffee", keys: ["black coffee", "coffee"], unit: "100ml", unitLabel: "100ml", cal: 2, pro: 0.1, carb: 0, fat: 0, fiber: 0, calcium: 2, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 49, mag: 3, zinc: 0, folate: 2 },
+      { name: "Spiced Buttermilk", keys: ["spiced buttermilk", "buttermilk", "majjige"], unit: "count", unitLabel: "1 glass", cal: 62, pro: 3.3, carb: 4.8, fat: 3.3, fiber: 0, calcium: 120, iron: 0.1, vitC: 1, vitD: 0.3, vitB12: 0.5, potas: 150, mag: 12, zinc: 0.4, folate: 6 },
+      { name: "Pomegranate Juice", keys: ["pomegranate juice", "pomegranate"], unit: "100ml", unitLabel: "100ml", cal: 54, pro: 0.2, carb: 13, fat: 0.3, fiber: 0.1, calcium: 11, iron: 0.1, vitC: 6, vitD: 0, vitB12: 0, potas: 214, mag: 7, zinc: 0.1, folate: 24 },
+      { name: "Roti / Chapati", keys: ["roti", "chapati"], unit: "count", unitLabel: "1 roti", cal: 104, pro: 3.1, carb: 18, fat: 2.4, fiber: 2.8, calcium: 12, iron: 1.1, vitC: 0, vitD: 0, vitB12: 0, potas: 85, mag: 34, zinc: 0.7, folate: 14 },
+      { name: "Spinach Gravy / Palak", keys: ["spinach", "palak"], unit: "count", unitLabel: "1 bowl", cal: 115, pro: 4.5, carb: 9, fat: 7, fiber: 3.5, calcium: 160, iron: 3.2, vitC: 18, vitD: 0, vitB12: 0, potas: 460, mag: 85, zinc: 0.8, folate: 140 },
+      { name: "Peanuts", keys: ["peanut", "groundnut"], unit: "100g", unitLabel: "100g", cal: 567, pro: 25.8, carb: 16, fat: 49, fiber: 8.5, calcium: 92, iron: 4.6, vitC: 0, vitD: 0, vitB12: 0, potas: 705, mag: 168, zinc: 3.3, folate: 240 },
+      { name: "Banana", keys: ["banana"], unit: "count", unitLabel: "1 medium", cal: 105, pro: 1.3, carb: 27, fat: 0.4, fiber: 3.1, calcium: 6, iron: 0.3, vitC: 10.3, vitD: 0, vitB12: 0, potas: 422, mag: 32, zinc: 0.2, folate: 24 },
+      { name: "Avocado / Butter Fruit", keys: ["avocado", "butter fruit"], unit: "100g", unitLabel: "100g", cal: 160, pro: 2, carb: 8.5, fat: 14.7, fiber: 6.7, calcium: 12, iron: 0.6, vitC: 10, vitD: 0, vitB12: 0, potas: 485, mag: 29, zinc: 0.6, folate: 81 }
+    ];
+
+    const BADGES = [
+      { id: "first_meal", label: "🍽 First Meal", check: s => s.foodLogs.length >= 1 },
+      { id: "first_work", label: "💪 First Workout", check: s => s.workoutLogs.length >= 1 },
+      { id: "lvl_3", label: "⭐ Level 3", check: s => getLevel(s.xp) >= 3 },
+      { id: "streak_3", label: "🔥 3-Day Streak", check: s => s.streak >= 3 },
+      { id: "habit_3", label: "✅ 3 Habits Done", check: s => s.habits.filter(h => h.done).length >= 3 }
+    ];
+
+    const defaultState = {
+      setupComplete: false,
+      profile: {
+        name: "Athlete", apiKey: "", gender: "male", age: 25, height: 170, weight: 70,
+        activity: 1.55, goal: "recomp", recompProteinRatio: 1.8,
+        bmr: 1648, tdee: 2554, calorieTarget: 2304, proteinTarget: 126, carbTarget: 289, fatTarget: 72
+      },
+      xp: 0, streak: 1, moodByDate: {}, weightHistory: [], customFoodDB: [],
+      habits: [
+        { id: 1, text: "Morning walk or workout", done: false },
+        { id: 2, text: "Hit daily protein target", done: false },
+        { id: 3, text: "Drink 2.5–3L water", done: false },
+        { id: 4, text: "Sleep 7+ hours", done: false }
+      ],
+      foodLogs: [], workoutLogs: []
+    };
+
+    window.appState = loadLocalState();
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function nowTime() { return new Date().toTimeString().slice(0, 5); }
+    function getLevel(xp) { return Math.floor((xp || 0) / 100) + 1; }
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.className = "show " + type;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.className = ""; }, 2600);
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch { return structuredClone(defaultState); }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
+      if (firebaseReady && authUser && dbRef) {
+        dbRef.set(window.appState, { merge: true }).catch(err => console.warn("Sync save failed:", err));
+      }
+    }
+
+    function initFirebase() {
+      if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) return;
+      try {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        firebaseReady = true;
+        firebase.auth().onAuthStateChanged(async user => {
+          authUser = user;
+          const btnIn = document.getElementById("btnGoogleAuth");
+          const btnOut = document.getElementById("btnSignOut");
+          const label = document.getElementById("headerSyncLabel");
+          const note = document.getElementById("authStatusNote");
+          if (user) {
+            dbRef = firebase.firestore().collection("users").doc(user.uid);
+            label.textContent = "Synced • " + (user.displayName || user.email).split(" ")[0];
+            note.textContent = "Signed in as " + user.email;
+            btnIn.style.display = "none"; btnOut.style.display = "block";
+            const snap = await dbRef.get();
+            if (snap.exists) {
+              window.appState = { ...structuredClone(defaultState), ...snap.data() };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
+              document.getElementById("setupWizard").classList.add("hidden");
+              renderAll();
+            } else { saveState(); }
+          } else {
+            dbRef = null; label.textContent = "Local Mode";
+            note.textContent = "Sign in to sync across PC & phone.";
+            btnIn.style.display = "block"; btnOut.style.display = "none";
+          }
+        });
+      } catch (e) { console.warn("Firebase init skipped:", e); }
+    }
+
+    window.triggerGoogleSignIn = () => {
+      if (!firebaseReady) return showToast("Paste your FIREBASE_CONFIG in index.html first.", "error");
+      firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(() => {
+        showToast("Signed in & synced!", "success");
+        if (!window.appState.setupComplete) wizGo(2);
+      }).catch(() => showToast("Sign-in cancelled or failed.", "error"));
+    };
+    window.signOutUser = () => { if (firebaseReady) firebase.auth().signOut(); };
+
+    function calculateTargets({ gender, age, height, weight, activity, goal, recompProteinRatio = 1.8 }) {
+      let bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === "male" ? 5 : -161);
+      bmr = Math.round(bmr);
+      const tdee = Math.round(bmr * Number(activity));
+      let calorieTarget = tdee, proteinRatio = 1.8;
+      if (goal === "fat_loss") { calorieTarget = Math.max(1200, tdee - 450); proteinRatio = 1.8; }
+      else if (goal === "recomp") { calorieTarget = Math.max(1200, tdee - 250); proteinRatio = Number(recompProteinRatio) || 1.8; }
+      else if (goal === "maintain") { calorieTarget = tdee; proteinRatio = 1.4; }
+      else if (goal === "muscle_gain") { calorieTarget = tdee + 250; proteinRatio = 1.8; }
+      const proteinTarget = Math.round(weight * proteinRatio);
+      const fatTarget = Math.round((calorieTarget * 0.28) / 9);
+      const carbTarget = Math.max(50, Math.round((calorieTarget - (proteinTarget * 4) - (fatTarget * 9)) / 4));
+      return { bmr, tdee, calorieTarget, proteinTarget, carbTarget, fatTarget };
+    }
+
+    window.switchTab = (tab) => {
+      activeTab = tab;
+      ["dashboard", "food", "workout", "profile"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      document.getElementById("fabBtn").classList.toggle("hidden", tab === "profile");
+      if (tab === "dashboard") { renderDashboard(); renderHistoryCharts(); }
+    };
+    window.switchDashSubtab = (sub) => {
+      ["today", "history"].forEach(s => {
+        document.getElementById(`dash-sub-${s}`).classList.toggle("hidden", s !== sub);
+        document.getElementById(`subtab-dash-${s}`).classList.toggle("active", s === sub);
+      });
+      if (sub === "history") { renderCalendar(); renderHistoryStats(); renderHistoryCharts(); }
+    };
+    window.switchFoodSubtab = (sub) => {
+      ["log", "micros", "saved"].forEach(s => {
+        document.getElementById(`food-sub-${s}`).classList.toggle("hidden", s !== sub);
+        document.getElementById(`subtab-food-${s}`).classList.toggle("active", s === sub);
+      });
+      if (sub === "micros") renderMicros();
+      if (sub === "saved") renderSavedFoods();
+    };
+    window.switchWorkSubtab = (sub) => {
+      ["log", "disc"].forEach(s => {
+        document.getElementById(`work-sub-${s}`).classList.toggle("hidden", s !== sub);
+        document.getElementById(`subtab-work-${s}`).classList.toggle("active", s === sub);
+      });
+    };
+
+    window.openSetupWizard = () => {
+      document.getElementById("setupWizard").classList.remove("hidden");
+      wizGo(1); previewWizardCalc();
+    };
+    window.wizGo = (step) => {
+      [1, 2, 3].forEach(n => document.getElementById(`wiz-step-${n}`).classList.toggle("hidden", n !== step));
+      document.getElementById("wizStepLabel").textContent = `Step ${step} / 3`;
+      if (step === 3) previewWizardCalc();
+    };
+    window.previewWizardCalc = () => {
+      const goal = document.getElementById("wizGoal").value;
+      const ratio = Number(document.getElementById("wizRecompRatio").value) || 1.8;
+      document.getElementById("wizRecompProteinWrap").classList.toggle("hidden", goal !== "recomp");
+      document.getElementById("wizRecompRatioVal").textContent = ratio.toFixed(1);
+      const res = calculateTargets({
+        gender: document.getElementById("wizGender").value,
+        age: Number(document.getElementById("wizAge").value) || 25,
+        height: Number(document.getElementById("wizHeight").value) || 170,
+        weight: Number(document.getElementById("wizWeight").value) || 70,
+        activity: Number(document.getElementById("wizActivity").value) || 1.55,
+        goal, recompProteinRatio: ratio
+      });
+      document.getElementById("wizPrevBmr").textContent = res.bmr;
+      document.getElementById("wizPrevTdee").textContent = res.tdee;
+      document.getElementById("wizPrevTarget").textContent = res.calorieTarget;
+      document.getElementById("wizPrevProtein").textContent = res.proteinTarget;
+    };
+    window.completeWizard = () => {
+      const key = document.getElementById("wizApiKey").value.trim();
+      const vals = {
+        gender: document.getElementById("wizGender").value,
+        age: Number(document.getElementById("wizAge").value) || 25,
+        height: Number(document.getElementById("wizHeight").value) || 170,
+        weight: Number(document.getElementById("wizWeight").value) || 70,
+        activity: Number(document.getElementById("wizActivity").value) || 1.55,
+        goal: document.getElementById("wizGoal").value,
+        recompProteinRatio: Number(document.getElementById("wizRecompRatio").value) || 1.8
+      };
+      const calc = calculateTargets(vals);
+      window.appState.profile = { ...window.appState.profile, ...vals, ...calc, apiKey: key || window.appState.profile.apiKey };
+      window.appState.setupComplete = true;
+      upsertWeight(todayISO(), vals.weight);
+      saveState();
+      document.getElementById("setupWizard").classList.add("hidden");
+      showToast("Profile ready! Targets calculated.", "success");
+      renderAll();
+    };
+
+    window.openQuickAdd = () => {
+      document.getElementById("quickAddModal").classList.remove("hidden");
+      document.getElementById("qa-menu").classList.remove("hidden");
+      document.getElementById("qa-weight").classList.add("hidden");
+    };
+    window.closeQuickAdd = () => document.getElementById("quickAddModal").classList.add("hidden");
+    window.qaGo = (kind) => {
+      if (kind === "food") { closeQuickAdd(); switchTab("food"); switchFoodSubtab("log"); }
+      else if (kind === "workout") { closeQuickAdd(); switchTab("workout"); switchWorkSubtab("log"); }
+      else if (kind === "weight") {
+        document.getElementById("qa-menu").classList.add("hidden");
+        document.getElementById("qa-weight").classList.remove("hidden");
+        document.getElementById("qaWeightDate").value = todayISO();
+        document.getElementById("qaWeightVal").value = window.appState.profile.weight || 70;
+      }
+    };
+    function upsertWeight(date, weight) {
+      if (!Array.isArray(window.appState.weightHistory)) window.appState.weightHistory = [];
+      const idx = window.appState.weightHistory.findIndex(w => w.date === date);
+      if (idx >= 0) window.appState.weightHistory[idx].weight = weight;
+      else window.appState.weightHistory.push({ date, weight });
+      window.appState.weightHistory.sort((a, b) => a.date.localeCompare(b.date));
+    }
+    window.saveQuickWeight = () => {
+      const date = document.getElementById("qaWeightDate").value || todayISO();
+      const w = Number(document.getElementById("qaWeightVal").value);
+      if (!w || w < 20 || w > 300) return showToast("Enter a valid weight.", "error");
+      upsertWeight(date, w);
+      window.appState.profile.weight = w;
+      const calc = calculateTargets(window.appState.profile);
+      window.appState.profile = { ...window.appState.profile, ...calc };
+      addXP(10, "Weight updated"); closeQuickAdd(); saveState(); renderAll();
+    };
+    window.openRecompHelp = (src) => {
+      const w = Number(document.getElementById(src === "wiz" ? "wizWeight" : "setWeight").value) || window.appState.profile.weight || 70;
+      document.getElementById("recompHelpExamples").innerHTML = `
+        <strong>At ${w} kg body weight:</strong><br>
+        • <strong>1.6 g/kg</strong> (beginner floor): <strong>${Math.round(w * 1.6)}g</strong> / day<br>
+        • <strong>1.8 g/kg</strong> (balanced recomp): <strong>${Math.round(w * 1.8)}g</strong> / day<br>
+        • <strong>2.0 g/kg</strong> (high activity / lifting): <strong>${Math.round(w * 2.0)}g</strong> / day<br>
+        • <strong>2.2 g/kg</strong> (lean / upper end): <strong>${Math.round(w * 2.2)}g</strong> / day
+      `;
+      document.getElementById("recompHelpModal").classList.remove("hidden");
+    };
+
+    function addXP(amt, reason) {
+      window.appState.xp = (window.appState.xp || 0) + amt;
+      saveState(); showToast(`+${amt} XP • ${reason}`, "success");
+    }
+    window.setMood = (val) => {
+      if (!window.appState.moodByDate) window.appState.moodByDate = {};
+      window.appState.moodByDate[todayISO()] = val;
+      saveState(); renderMood(); showToast("Mood logged!", "success");
+    };
+    function renderMood() {
+      const cur = (window.appState.moodByDate || {})[todayISO()] || 0;
+      document.querySelectorAll(".mood-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.mood) === cur));
+      document.getElementById("moodStatusText").textContent = cur ? `Logged: ${cur}/5` : "";
+    }
+
+    window.parseFoodLocally = () => {
+      const raw = document.getElementById("foodRawInput").value.trim();
+      if (!raw) return showToast("Type a meal first!", "error");
+      const combinedDB = [...(window.appState.customFoodDB || []), ...FOOD_DB];
+      const parts = raw.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean);
+      const tot = { cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0, calcium: 0, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 0, mag: 0, zinc: 0, folate: 0 };
+      const chips = [];
+      parts.forEach(part => {
+        const lower = part.toLowerCase();
+        const m = lower.match(/(\d+(\.\d+)?)\s*(g|gm|grams|ml|cup|bowl|slice|scoop)?/);
+        const qty = m ? parseFloat(m[1]) : 1;
+        const unitStr = m && m[3] ? m[3] : "";
+        const item = combinedDB.find(d => (d.keys || []).some(k => lower.includes(k.toLowerCase())));
+        if (item) {
+          const mult = (item.unit === "100g" || item.unit === "100ml")
+            ? (["g", "gm", "grams", "ml"].includes(unitStr) ? qty / 100 : qty) : qty;
+          Object.keys(tot).forEach(k => tot[k] += (item[k] || 0) * mult);
+          chips.push(`${part}${item.isCustom ? " ★" : ""}`);
+        } else {
+          tot.cal += 120; tot.pro += 4; tot.carb += 18; tot.fat += 3;
+          chips.push(`${part} (est.)`);
+        }
+      });
+      fillPreviewFields(tot, chips.join(" • "));
+      showToast("Parsed offline (0 AI calls)!", "success");
+    };
+
+    window.fetchNutritionViaAI = async () => {
+      const raw = document.getElementById("foodRawInput").value.trim();
+      if (!raw) return showToast("Type a meal first!", "error");
+      const apiKey = window.appState.profile.apiKey;
+      if (!apiKey) return showToast("Add your Gemini API key in Profile first.", "error");
+      const btn = document.getElementById("btnFetchAiNutrition");
+      btn.disabled = true; btn.textContent = "Analyzing...";
+      try {
+        const prompt = `Estimate total nutrition for: "${raw}". Return strict JSON ONLY with keys: name (string), aliases (array of lowercase strings), unitLabel (string, e.g. "1 serving" or "100g"), cal, pro, carb, fat, fiber, calcium, iron, vitC, vitD, vitB12, potas, mag, zinc, folate (numbers).`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+        });
+        const data = await res.json();
+        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+        const customEntry = {
+          id: Date.now(), isCustom: true, name: parsed.name || raw,
+          keys: Array.isArray(parsed.aliases) && parsed.aliases.length ? parsed.aliases : [raw.toLowerCase()],
+          unit: (parsed.unitLabel || "").includes("100g") ? "100g" : (parsed.unitLabel || "").includes("100ml") ? "100ml" : "count",
+          unitLabel: parsed.unitLabel || "1 serving",
+          cal: Number(parsed.cal) || 0, pro: Number(parsed.pro) || 0, carb: Number(parsed.carb) || 0, fat: Number(parsed.fat) || 0,
+          fiber: Number(parsed.fiber) || 0, calcium: Number(parsed.calcium) || 0, iron: Number(parsed.iron) || 0,
+          vitC: Number(parsed.vitC) || 0, vitD: Number(parsed.vitD) || 0, vitB12: Number(parsed.vitB12) || 0,
+          potas: Number(parsed.potas) || 0, mag: Number(parsed.mag) || 0, zinc: Number(parsed.zinc) || 0, folate: Number(parsed.folate) || 0
+        };
+        if (!Array.isArray(window.appState.customFoodDB)) window.appState.customFoodDB = [];
+        window.appState.customFoodDB.unshift(customEntry);
+        saveState(); renderSavedFoods();
+        fillPreviewFields(customEntry, `AI Estimate • Saved to DB ★`);
+        showToast(`Saved "${customEntry.name}" for offline use!`, "success");
+      } catch (err) {
+        console.warn(err); showToast("AI lookup failed — check API key or use offline parse.", "error");
+      } finally { btn.disabled = false; btn.textContent = "Fetch via AI (Auto-Save)"; }
+    };
+
+    function fillPreviewFields(n, summary) {
+      document.getElementById("parsedItemsSummary").textContent = summary;
+      document.getElementById("prevCal").value = Math.round(n.cal || 0);
+      document.getElementById("prevPro").value = Number(n.pro || 0).toFixed(1);
+      document.getElementById("prevCarb").value = Number(n.carb || 0).toFixed(1);
+      document.getElementById("prevFat").value = Number(n.fat || 0).toFixed(1);
+      document.getElementById("prevFiber").value = Number(n.fiber || 0).toFixed(1);
+      document.getElementById("prevCalcium").value = Math.round(n.calcium || 0);
+      document.getElementById("prevIron").value = Number(n.iron || 0).toFixed(1);
+      document.getElementById("prevVitC").value = Number(n.vitC || 0).toFixed(1);
+      document.getElementById("prevVitD").value = Number(n.vitD || 0).toFixed(1);
+      document.getElementById("prevVitB12").value = Number(n.vitB12 || 0).toFixed(1);
+      document.getElementById("prevPotas").value = Math.round(n.potas || 0);
+      document.getElementById("prevMag").value = Math.round(n.mag || 0);
+      document.getElementById("prevZinc").value = Number(n.zinc || 0).toFixed(1);
+      document.getElementById("prevFolate").value = Math.round(n.folate || 0);
+      document.getElementById("foodPreviewBox").classList.remove("hidden");
+    }
+
+    window.saveFoodLog = () => {
+      const entry = {
+        id: Date.now(),
+        date: document.getElementById("foodDate").value || todayISO(),
+        time: document.getElementById("foodTime").value || nowTime(),
+        text: document.getElementById("foodRawInput").value.trim() || "Meal",
+        cal: Number(document.getElementById("prevCal").value) || 0,
+        pro: Number(document.getElementById("prevPro").value) || 0,
+        carb: Number(document.getElementById("prevCarb").value) || 0,
+        fat: Number(document.getElementById("prevFat").value) || 0,
+        fiber: Number(document.getElementById("prevFiber").value) || 0,
+        calcium: Number(document.getElementById("prevCalcium").value) || 0,
+        iron: Number(document.getElementById("prevIron").value) || 0,
+        vitC: Number(document.getElementById("prevVitC").value) || 0,
+        vitD: Number(document.getElementById("prevVitD").value) || 0,
+        vitB12: Number(document.getElementById("prevVitB12").value) || 0,
+        potas: Number(document.getElementById("prevPotas").value) || 0,
+        mag: Number(document.getElementById("prevMag").value) || 0,
+        zinc: Number(document.getElementById("prevZinc").value) || 0,
+        folate: Number(document.getElementById("prevFolate").value) || 0
+      };
+      window.appState.foodLogs.unshift(entry);
+      document.getElementById("foodRawInput").value = "";
+      document.getElementById("foodPreviewBox").classList.add("hidden");
+      addXP(15, "Meal logged"); renderAll();
+    };
+    window.deleteFoodLog = (id) => {
+      window.appState.foodLogs = window.appState.foodLogs.filter(x => x.id !== id);
+      saveState(); renderAll();
+    };
+    window.addManualCustomFood = () => {
+      const name = document.getElementById("cfName").value.trim();
+      if (!name) return showToast("Enter a food name.", "error");
+      const unitLabel = document.getElementById("cfUnit").value.trim() || "1 serving";
+      const entry = {
+        id: Date.now(), isCustom: true, name, keys: [name.toLowerCase()],
+        unit: unitLabel.includes("100g") ? "100g" : unitLabel.includes("100ml") ? "100ml" : "count", unitLabel,
+        cal: Number(document.getElementById("cfCal").value) || 0,
+        pro: Number(document.getElementById("cfPro").value) || 0,
+        carb: Number(document.getElementById("cfCarb").value) || 0,
+        fat: Number(document.getElementById("cfFat").value) || 0,
+        fiber: 0, calcium: 0, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 0, mag: 0, zinc: 0, folate: 0
+      };
+      window.appState.customFoodDB.unshift(entry);
+      ["cfName", "cfUnit", "cfCal", "cfPro", "cfCarb", "cfFat"].forEach(id => document.getElementById(id).value = "");
+      saveState(); renderSavedFoods(); showToast(`Added "${name}"`, "success");
+    };
+    window.deleteCustomFood = (id) => {
+      window.appState.customFoodDB = window.appState.customFoodDB.filter(x => x.id !== id);
+      saveState(); renderSavedFoods();
+    };
+
+    window.saveWorkoutLog = () => {
+      const entry = {
+        id: Date.now(),
+        date: document.getElementById("workDate").value || todayISO(),
+        time: document.getElementById("workTime").value || nowTime(),
+        type: document.getElementById("workType").value,
+        dur: Number(document.getElementById("workDur").value) || 30,
+        burn: Number(document.getElementById("workBurn").value) || 0,
+        notes: document.getElementById("workNotes").value.trim()
+      };
+      window.appState.workoutLogs.unshift(entry);
+      document.getElementById("workNotes").value = "";
+      addXP(25, "Workout logged"); renderAll();
+    };
+    window.deleteWorkoutLog = (id) => {
+      window.appState.workoutLogs = window.appState.workoutLogs.filter(x => x.id !== id);
+      saveState(); renderAll();
+    };
+    window.toggleHabit = (id) => {
+      const h = window.appState.habits.find(x => x.id === id);
+      if (!h) return;
+      h.done = !h.done;
+      if (h.done) addXP(5, "Habit done"); else saveState();
+      renderHabits(); renderBadges();
+    };
+    window.addHabit = () => {
+      const t = document.getElementById("newHabitInput").value.trim();
+      if (!t) return;
+      window.appState.habits.push({ id: Date.now(), text: t, done: false });
+      document.getElementById("newHabitInput").value = "";
+      saveState(); renderHabits();
+    };
+    window.deleteHabit = (id) => {
+      window.appState.habits = window.appState.habits.filter(x => x.id !== id);
+      saveState(); renderHabits();
+    };
+    window.resetHabitsToday = () => {
+      window.appState.habits.forEach(h => h.done = false);
+      saveState(); renderHabits();
+    };
+
+    window.askNextMoves = async (focus) => {
+      const out = document.getElementById("nextMovesOutput");
+      out.classList.remove("hidden");
+      const apiKey = window.appState.profile.apiKey;
+      const p = window.appState.profile;
+      const todayMeals = window.appState.foodLogs.filter(f => f.date === todayISO());
+      const cal = Math.round(todayMeals.reduce((s, x) => s + (x.cal || 0), 0));
+      const pro = Math.round(todayMeals.reduce((s, x) => s + (x.pro || 0), 0));
+      const mood = (window.appState.moodByDate || {})[todayISO()] || "not logged";
+      if (!apiKey) {
+        out.textContent = `Offline Suggestion (${focus}):\n• Remaining: ${Math.max(0, p.calorieTarget - cal)} kcal, ${Math.max(0, p.proteinTarget - pro)}g protein.\n• Add a Gemini API key in Profile for personalized AI advice.`;
+        return;
+      }
+      out.textContent = "Thinking...";
+      try {
+        const prompt = `Give 3 concise, actionable next-move bullet points focused on "${focus}" for today. Stats: goal=${p.goal}, target=${p.calorieTarget} kcal, targetProtein=${p.proteinTarget}g, consumed=${cal} kcal / ${pro}g protein, mood=${mood}/5.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
+      } catch { out.textContent = "Could not reach Gemini API. Check your key and connection."; }
+    };
+
+    window.toggleSetRecompSlider = () => {
+      document.getElementById("setRecompProteinWrap").classList.toggle("hidden", document.getElementById("setGoal").value !== "recomp");
+    };
+    window.saveProfileAndRecalc = () => {
+      const vals = {
+        name: document.getElementById("setName").value.trim() || "Athlete",
+        gender: document.getElementById("setGender").value,
+        age: Number(document.getElementById("setAge").value) || 25,
+        height: Number(document.getElementById("setHeight").value) || 170,
+        weight: Number(document.getElementById("setWeight").value) || 70,
+        activity: Number(document.getElementById("setActivity").value) || 1.55,
+        goal: document.getElementById("setGoal").value,
+        recompProteinRatio: Number(document.getElementById("setRecompRatio").value) || 1.8
+      };
+      const calc = calculateTargets(vals);
+      window.appState.profile = { ...window.appState.profile, ...vals, ...calc };
+      upsertWeight(todayISO(), vals.weight);
+      saveState(); showToast(`Targets updated: ${calc.calorieTarget} kcal / ${calc.proteinTarget}g pro`, "success"); renderAll();
+    };
+    window.saveApiKey = () => {
+      window.appState.profile.apiKey = document.getElementById("setApiKey").value.trim();
+      saveState(); showToast("API key saved locally.", "success");
+    };
+    window.exportJSON = () => {
+      const blob = new Blob([JSON.stringify(window.appState, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `vitalquest-backup-${todayISO()}.json`; a.click();
+    };
+    window.importJSON = (event) => {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try { window.appState = { ...structuredClone(defaultState), ...JSON.parse(e.target.result) }; saveState(); renderAll(); showToast("Backup imported!", "success"); }
+        catch { showToast("Invalid JSON file.", "error"); }
+      };
+      reader.readAsText(file);
+    };
+    window.resetDemoData = () => {
+      localStorage.removeItem(STORAGE_KEY); window.appState = structuredClone(defaultState);
+      saveState(); renderAll(); openSetupWizard(); showToast("Data reset.", "success");
+    };
+
+    window.loadSampleHistory = () => {
+      const p = window.appState.profile, baseW = p.weight || 70;
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i); const iso = d.toISOString().slice(0, 10);
+        if (!window.appState.foodLogs.some(f => f.date === iso)) {
+          window.appState.foodLogs.push({
+            id: Date.now() + i, date: iso, time: "13:00", text: "Sample daily intake",
+            cal: Math.round(p.calorieTarget * (0.85 + Math.random() * 0.2)),
+            pro: Math.round(p.proteinTarget * (0.8 + Math.random() * 0.3)),
+            carb: Math.round(p.carbTarget * 0.9), fat: Math.round(p.fatTarget * 0.9),
+            fiber: 22, calcium: 700, iron: 12, vitC: 60, vitD: 8, vitB12: 2.0, potas: 2400, mag: 290, zinc: 8, folate: 280
+          });
+        }
+        if (i % 2 === 0 && !window.appState.workoutLogs.some(w => w.date === iso)) {
+          window.appState.workoutLogs.push({ id: Date.now() + 100 + i, date: iso, time: "07:00", type: "Strength Training", dur: 45, burn: 280, notes: "Sample session" });
+        }
+        upsertWeight(iso, Number((baseW + (i - 7) * 0.08).toFixed(1)));
+      }
+      saveState(); renderAll(); showToast("Loaded 14 days of sample history!", "success");
+    };
+
+    window.setHistoryRange = (r) => { historyRange = r; renderHistoryStats(); renderHistoryCharts(); };
+    window.shiftMonth = (delta) => { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1); renderCalendar(); };
+
+    function getDaySummary(iso) {
+      const meals = window.appState.foodLogs.filter(f => f.date === iso);
+      const works = window.appState.workoutLogs.filter(w => w.date === iso);
+      const cal = Math.round(meals.reduce((s, x) => s + (x.cal || 0), 0));
+      const pro = Math.round(meals.reduce((s, x) => s + (x.pro || 0), 0));
+      const p = window.appState.profile;
+      return {
+        meals, works, cal, pro,
+        calHit: meals.length > 0 && cal >= p.calorieTarget * 0.85 && cal <= p.calorieTarget * 1.1,
+        proHit: meals.length > 0 && pro >= p.proteinTarget * 0.9,
+        workedOut: works.length > 0
+      };
+    }
+
+    function renderCalendar() {
+      const y = calCursor.getFullYear(), m = calCursor.getMonth();
+      document.getElementById("calMonthLabel").textContent = calCursor.toLocaleString("default", { month: "long", year: "numeric" });
+      const firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      let html = "";
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const sum = getDaySummary(iso);
+        const cls = ["cal-cell", iso === todayISO() ? "today" : "", iso === selectedDate ? "selected" : ""].join(" ");
+        const dots = [
+          sum.calHit ? `<span class="dot" style="background:var(--emerald);"></span>` : "",
+          sum.proHit ? `<span class="dot" style="background:var(--sky);"></span>` : "",
+          sum.workedOut ? `<span class="dot" style="background:var(--amber);"></span>` : ""
+        ].join("");
+        html += `<div class="${cls}" onclick="selectCalDate('${iso}')"><span>${d}</span><div class="dots">${dots}</div></div>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+      renderCalDetail(selectedDate);
+    }
+    window.selectCalDate = (iso) => { selectedDate = iso; renderCalendar(); };
+    function renderCalDetail(iso) {
+      const sum = getDaySummary(iso);
+      const wObj = (window.appState.weightHistory || []).find(w => w.date === iso);
+      document.getElementById("calDayDetail").innerHTML = `
+        <div class="row" style="margin-bottom:6px;"><strong>${iso}</strong><span class="pill sky">${wObj ? wObj.weight + " kg" : "No weight"}</span></div>
+        <div class="small muted">Calories: <strong style="color:var(--text);">${sum.cal} kcal</strong> • Protein: <strong style="color:var(--text);">${sum.pro}g</strong> • Workouts: <strong style="color:var(--text);">${sum.works.length}</strong></div>
+      `;
+    }
+
+    function renderHistoryStats() {
+      const count = historyRange === 999 ? 60 : historyRange, days = [];
+      for (let i = count - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
+      const sums = days.map(getDaySummary), active = sums.filter(s => s.meals.length > 0);
+      document.getElementById("statCalHit").textContent = (active.length ? Math.round((active.filter(s => s.calHit).length / active.length) * 100) : 0) + "%";
+      document.getElementById("statProHit").textContent = (active.length ? Math.round((active.filter(s => s.proHit).length / active.length) * 100) : 0) + "%";
+      document.getElementById("statWorkDays").textContent = sums.filter(s => s.workedOut).length;
+      document.getElementById("statBestStreak").textContent = Math.max(1, window.appState.streak || 1) + "d";
+    }
+
+    function renderHistoryCharts() {
+      if (typeof Chart === "undefined") return;
+      const count = historyRange === 999 ? 30 : Math.min(historyRange, 30);
+      const labels = [], cals = [], pros = [], weights = [], p = window.appState.profile;
+      for (let i = count - 1; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i); const iso = d.toISOString().slice(0, 10);
+        labels.push(iso.slice(5));
+        const s = getDaySummary(iso); cals.push(s.cal); pros.push(s.pro);
+        const wObj = (window.appState.weightHistory || []).find(w => w.date === iso);
+        weights.push(wObj ? wObj.weight : null);
+      }
+      const opts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#94a3b8", font: { size: 10 } } }, y: { ticks: { color: "#94a3b8", font: { size: 10 } } } } };
+      const make = (id, key, data, color, targetVal) => {
+        if (charts[key]) charts[key].destroy();
+        const ds = [{ data, borderColor: color, backgroundColor: color + "55", borderWidth: 2, tension: 0.3, spanGaps: true }];
+        if (targetVal) ds.push({ data: labels.map(() => targetVal), borderColor: "#f8fafc88", borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0 });
+        charts[key] = new Chart(document.getElementById(id), { type: key === "weight" ? "line" : "bar", data: { labels, datasets: ds }, options: opts });
+      };
+      make("chartWeight", "weight", weights, "#38bdf8", null);
+      make("chartCal", "cal", cals, "#10b981", p.calorieTarget);
+      make("chartPro", "pro", pros, "#38bdf8", p.proteinTarget);
+    }
+
+    function renderDashboard() {
+      const p = window.appState.profile;
+      const todayMeals = window.appState.foodLogs.filter(f => f.date === todayISO());
+      const cal = Math.round(todayMeals.reduce((s, x) => s + (x.cal || 0), 0));
+      const pro = Math.round(todayMeals.reduce((s, x) => s + (x.pro || 0), 0));
+      const carb = Math.round(todayMeals.reduce((s, x) => s + (x.carb || 0), 0));
+      const fat = Math.round(todayMeals.reduce((s, x) => s + (x.fat || 0), 0));
+      document.getElementById("dashCalCurrent").textContent = cal; document.getElementById("dashCalTarget").textContent = p.calorieTarget;
+      document.getElementById("dashCalBar").style.width = Math.min(100, (cal / Math.max(1, p.calorieTarget)) * 100) + "%";
+      document.getElementById("dashProCur").textContent = pro; document.getElementById("dashProTgt").textContent = p.proteinTarget;
+      document.getElementById("dashProBar").style.width = Math.min(100, (pro / Math.max(1, p.proteinTarget)) * 100) + "%";
+      document.getElementById("dashCarbCur").textContent = carb; document.getElementById("dashCarbTgt").textContent = p.carbTarget;
+      document.getElementById("dashCarbBar").style.width = Math.min(100, (carb / Math.max(1, p.carbTarget)) * 100) + "%";
+      document.getElementById("dashFatCur").textContent = fat; document.getElementById("dashFatTgt").textContent = p.fatTarget;
+      document.getElementById("dashFatBar").style.width = Math.min(100, (fat / Math.max(1, p.fatTarget)) * 100) + "%";
+      document.getElementById("dashGoalBadge").textContent = p.goal === "fat_loss" ? "Fat Loss" : p.goal === "recomp" ? "Body Recomp" : p.goal === "muscle_gain" ? "Muscle Gain" : "Maintain";
+      document.getElementById("dashWeightPill").textContent = `${p.weight} kg`;
+      const lvl = getLevel(window.appState.xp), xpInLvl = (window.appState.xp || 0) % 100;
+      document.getElementById("headerLevel").textContent = `Lvl ${lvl} • ${window.appState.xp} XP`;
+      document.getElementById("headerStreak").textContent = `🔥 ${window.appState.streak || 1}d`;
+      document.getElementById("dashRankTitle").textContent = `Level ${lvl} • ${lvl >= 5 ? "Titan" : lvl >= 3 ? "Contender" : "Rookie"}`;
+      document.getElementById("dashXpText").textContent = `${xpInLvl} / 100 XP to next level`;
+      document.getElementById("dashXpBar").style.width = xpInLvl + "%";
+    }
+
+    function renderFoodLogs() {
+      const logs = window.appState.foodLogs || [];
+      document.getElementById("foodLogList").innerHTML = logs.length ? logs.map(f => `
+        <div class="list-item">
+          <div><div class="list-item-title">${f.text}</div><div class="muted">${f.date} ${f.time} • ${Math.round(f.cal)} kcal • P:${f.pro}g C:${f.carb}g F:${f.fat}g</div></div>
+          <button class="btn-danger btn-sm" onclick="deleteFoodLog(${f.id})">✕</button>
+        </div>
+      `).join("") : `<div class="muted">No meals logged yet.</div>`;
+    }
+    function renderMicros() {
+      const todayMeals = window.appState.foodLogs.filter(f => f.date === todayISO());
+      document.getElementById("microsList").innerHTML = MICRO_TARGETS.map(m => {
+        const val = todayMeals.reduce((s, x) => s + (Number(x[m.key]) || 0), 0);
+        const pct = Math.min(100, (val / m.target) * 100);
+        return `<div style="margin-bottom:10px;"><div class="row small"><span>${m.label}</span><span class="muted">${val.toFixed(1)} / ${m.target} ${m.unit}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${m.color};"></div></div></div>`;
+      }).join("");
+    }
+    function renderSavedFoods() {
+      const q = (document.getElementById("savedFoodSearch")?.value || "").toLowerCase().trim();
+      const custom = (window.appState.customFoodDB || []).filter(f => !q || f.name.toLowerCase().includes(q));
+      const builtin = FOOD_DB.filter(f => !q || f.name.toLowerCase().includes(q) || f.keys.some(k => k.toLowerCase().includes(q)));
+      document.getElementById("customFoodCount").textContent = `${(window.appState.customFoodDB || []).length} custom`;
+      document.getElementById("builtinFoodCount").textContent = FOOD_DB.length;
+      document.getElementById("customFoodList").innerHTML = custom.length ? custom.map(f => `
+        <div class="list-item"><div><div class="list-item-title">★ ${f.name} (${f.unitLabel})</div><div class="muted">${Math.round(f.cal)} kcal • P:${f.pro}g C:${f.carb}g F:${f.fat}g</div></div><button class="btn-danger btn-sm" onclick="deleteCustomFood(${f.id})">✕</button></div>
+      `).join("") : `<div class="muted">No custom foods saved yet.</div>`;
+      document.getElementById("builtinFoodList").innerHTML = builtin.map(f => `
+        <div class="list-item"><div><div class="list-item-title">${f.name} (${f.unitLabel})</div><div class="muted">${f.cal} kcal • P:${f.pro}g C:${f.carb}g F:${f.fat}g</div></div></div>
+      `).join("");
+    }
+    function renderWorkouts() {
+      const logs = window.appState.workoutLogs || [];
+      document.getElementById("workoutLogList").innerHTML = logs.length ? logs.map(w => `
+        <div class="list-item"><div><div class="list-item-title">${w.type} • ${w.dur} mins</div><div class="muted">${w.date} ${w.time} • ~${w.burn} kcal${w.notes ? " • " + w.notes : ""}</div></div><button class="btn-danger btn-sm" onclick="deleteWorkoutLog(${w.id})">✕</button></div>
+      `).join("") : `<div class="muted">No workouts logged yet.</div>`;
+    }
+    function renderHabits() {
+      document.getElementById("habitList").innerHTML = window.appState.habits.map(h => `
+        <div class="list-item habit-item ${h.done ? "done" : ""}" onclick="toggleHabit(${h.id})">
+          <div class="row" style="justify-content:flex-start;"><div class="checkbox">${h.done ? "✓" : ""}</div><span class="list-item-title">${h.text}</span></div>
+          <button class="btn-danger btn-sm" onclick="event.stopPropagation(); deleteHabit(${h.id})">✕</button>
+        </div>
+      `).join("");
+    }
+    function renderBadges() {
+      document.getElementById("badgeList").innerHTML = BADGES.map(b => `<span class="badge-chip ${b.check(window.appState) ? "unlocked" : ""}">${b.label}</span>`).join("");
+    }
+    function populateSettings() {
+      const p = window.appState.profile;
+      document.getElementById("setName").value = p.name || "";
+      document.getElementById("setGender").value = p.gender || "male";
+      document.getElementById("setAge").value = p.age || 25;
+      document.getElementById("setHeight").value = p.height || 170;
+      document.getElementById("setWeight").value = p.weight || 70;
+      document.getElementById("setActivity").value = String(p.activity || 1.55);
+      document.getElementById("setGoal").value = p.goal || "recomp";
+      document.getElementById("setRecompRatio").value = p.recompProteinRatio || 1.8;
+      document.getElementById("setRecompRatioVal").textContent = Number(p.recompProteinRatio || 1.8).toFixed(1);
+      document.getElementById("setApiKey").value = p.apiKey || "";
+      toggleSetRecompSlider();
+    }
+    function renderAll() {
+      renderDashboard(); renderMood(); renderFoodLogs(); renderMicros();
+      renderSavedFoods(); renderWorkouts(); renderHabits(); renderBadges(); populateSettings();
+    }
+
+    document.getElementById("foodDate").value = todayISO();
+    document.getElementById("foodTime").value = nowTime();
+    document.getElementById("workDate").value = todayISO();
+    document.getElementById("workTime").value = nowTime();
+    initFirebase();
+    renderAll();
+    if (!window.appState.setupComplete) openSetupWizard();
+  </script>
+</body>
+</html>
