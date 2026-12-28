@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VitalQuest — Fitness, Macros & Discipline Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Optional Firebase Compat SDKs (only activate once FIREBASE_CONFIG is filled in) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --radius: 16px;
+      --nav-h: 68px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + 28px);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--surface-2);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 680px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--sky));
+      display: grid; place-items: center; font-weight: 900; color: #020617; font-size: 16px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pill.emerald { background: var(--emerald-dim); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .pill.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .pill.sky { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-2);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 480px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+
+    .muted { color: var(--muted); font-size: 12px; }
+    .small { font-size: 12px; }
+    .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* Inputs & Buttons */
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+    textarea { resize: vertical; min-height: 70px; }
+
+    button {
+      font-family: inherit; font-weight: 700; font-size: 13px;
+      border-radius: 10px; border: none; cursor: pointer;
+      padding: 10px 14px; transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--emerald); color: #020617; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sky { background: var(--sky); color: #020617; }
+    .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+    .help-btn {
+      width: 18px; height: 18px; border-radius: 50%; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; background: var(--surface-2);
+      color: var(--sky); border: 1px solid var(--border); margin-left: 4px;
+    }
+
+    /* Sub-tabs */
+    .subtabs {
+      display: flex; gap: 6px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--surface-2);
+      border-radius: 12px; margin-bottom: 14px;
+    }
+    .subtab {
+      flex: 1; padding: 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: transparent; color: var(--muted);
+    }
+    .subtab.active { background: var(--emerald); color: #020617; }
+
+    /* Progress Bars */
+    .bar-bg { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Stat Tile */
+    .stat-tile {
+      background: var(--bg); border: 1px solid var(--surface-2);
+      border-radius: 12px; padding: 10px 12px;
+    }
+
+    /* List Items */
+    .list-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--bg);
+      border: 1px solid var(--surface-2); border-radius: 12px; margin-bottom: 8px;
+    }
+    .list-item-title { font-size: 13px; font-weight: 700; }
+    .habit-item { cursor: pointer; align-items: center; }
+    .habit-item.done { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.06); }
+    .habit-item.done .list-item-title { text-decoration: line-through; color: var(--muted); }
+    .checkbox {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      border: 2px solid var(--border); display: grid; place-items: center;
+      font-size: 12px; font-weight: 900; color: #020617;
+    }
+    .habit-item.done .checkbox { background: var(--emerald); border-color: var(--emerald); }
+
+    /* Mood Scale */
+    .mood-btn {
+      flex: 1; padding: 8px 4px; background: var(--bg);
+      border: 1px solid var(--surface-2); color: var(--muted); border-radius: 10px; font-size: 13px;
+    }
+    .mood-btn.active { border-color: var(--emerald); background: var(--emerald-dim); color: var(--text); }
+
+    /* Calendar Grid */
+    .cal-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-cell {
+      aspect-ratio: 1; background: var(--bg); border: 1px solid var(--surface-2);
+      border-radius: 10px; padding: 4px; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { border-color: var(--sky); }
+    .cal-cell.selected { border-color: var(--emerald); background: var(--emerald-dim); }
+    .dots { display: flex; gap: 3px; height: 6px; align-items: center; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      height: var(--nav-h); background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--surface-2);
+      display: flex; justify-content: space-around; align-items: center;
+      max-width: 100%; padding: 0 8px;
+    }
+    .nav-btn {
+      flex: 1; max-width: 140px; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 4px; font-size: 11px; font-weight: 700; border-radius: 10px;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--emerald); }
+
+    /* Floating Action Button (+) */
+    .fab {
+      position: fixed; right: 18px; bottom: calc(var(--nav-h) + 16px); z-index: 35;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #020617; font-size: 28px; font-weight: 400;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+      padding: 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 80;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s; pointer-events: none; opacity: 0;
+    }
+    #toast.show { opacity: 1; }
+    #toast.success { border-color: var(--emerald); color: #6ee7b7; }
+    #toast.error { border-color: var(--rose); color: #fda4af; }
+
+    /* Chart wrapper */
+    .chart-box { position: relative; height: 190px; width: 100%; margin-top: 8px; }
+    .badge-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--bg); border: 1px solid var(--surface-2); color: var(--muted);
+    }
+    .badge-chip.unlocked { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.08); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">V</div>
+        <div>
+          <h1>VitalQuest</h1>
+          <div class="muted" id="headerSyncLabel" style="font-size:10px;">Local Mode</div>
+        </div>
+      </div>
+      <div class="row-wrap">
+        <span class="pill amber" id="headerStreak">🔥 1d</span>
+        <span class="pill emerald" id="headerLevel">Lvl 1 • 0 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard">
+      <div class="subtabs">
+        <button class="subtab active" id="subtab-dash-today" onclick="switchDashSubtab('today')">Today</button>
+        <button class="subtab" id="subtab-dash-history" onclick="switchDashSubtab('history')">History & Calendar</button>
+      </div>
+
+      <!-- Today Subtab -->
+      <div id="dash-sub-today">
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div>
+              <div class="muted">Calories Today</div>
+              <div><span class="big-num" id="dashCalCurrent">0</span> <span class="muted">/ <span id="dashCalTarget">2000</span> kcal</span></div>
+            </div>
+            <span class="pill emerald" id="dashGoalBadge">Body Recomp</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="dashCalBar" style="width:0%; background:var(--emerald);"></div></div>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="stat-tile">
+              <div class="muted">Protein</div>
+              <div style="font-weight:800; font-size:14px;"><span id="dashProCur">0</span>/<span id="dashProTgt">130</span>g</div>
+              <div class="bar-bg"><div class="bar-fill" id="dashProBar" style="width:0%; background:var(--sky);"></div></div>
+            </div>
+            <div class="stat-tile">
+              <div class="muted">Carbs</div>
+              <div style="font-weight:800; font-size:14px;"><span id="dashCarbCur">0</span>/<span id="dashCarbTgt">220</span>g</div>
+              <div class="bar-bg"><div class="bar-fill" id="dashCarbBar" style="width:0%; background:var(--amber);"></div></div>
+            </div>
+            <div class="stat-tile">
+              <div class="muted">Fat</div>
+              <div style="font-weight:800; font-size:14px;"><span id="dashFatCur">0</span>/<span id="dashFatTgt">65</span>g</div>
+              <div class="bar-bg"><div class="bar-fill" id="dashFatBar" style="width:0%; background:var(--purple);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- XP Bar -->
+        <div class="card">
+          <div class="row">
+            <div>
+              <div style="font-weight:700; font-size:13px;" id="dashRankTitle">Level 1 • Rookie</div>
+              <div class="muted" id="dashXpText">0 / 100 XP to next level</div>
+            </div>
+            <span class="pill sky" id="dashWeightPill">-- kg</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="dashXpBar" style="width:0%; background:linear-gradient(90deg, var(--emerald), var(--sky));"></div></div>
+        </div>
+
+        <!-- Mood Check-In -->
+        <div class="card">
+          <div class="card-title">How do you feel today? <span class="muted" id="moodStatusText"></span></div>
+          <div class="row" style="gap:6px;">
+            <button class="mood-btn" data-mood="1" onclick="setMood(1)">1 😫</button>
+            <button class="mood-btn" data-mood="2" onclick="setMood(2)">2 😕</button>
+            <button class="mood-btn" data-mood="3" onclick="setMood(3)">3 😐</button>
+            <button class="mood-btn" data-mood="4" onclick="setMood(4)">4 🙂</button>
+            <button class="mood-btn" data-mood="5" onclick="setMood(5)">5 🔥</button>
+          </div>
+        </div>
+
+        <!-- On-Demand AI Coach -->
+        <div class="card">
+          <div class="card-title">Next Moves Coach <span class="pill sky">On-Demand AI</span></div>
+          <p class="muted" style="margin-bottom:10px;">No data is sent to Gemini until you click one of the buttons below.</p>
+          <div class="grid-3">
+            <button class="btn-secondary btn-sm" onclick="askNextMoves('food')">🍽 Food</button>
+            <button class="btn-secondary btn-sm" onclick="askNextMoves('exercise')">💪 Exercise</button>
+            <button class="btn-primary btn-sm" onclick="askNextMoves('both')">⚡ Both</button>
+          </div>
+          <div id="nextMovesOutput" class="stat-tile hidden" style="margin-top:10px; font-size:13px; white-space:pre-line;"></div>
+        </div>
+      </div>
+
+      <!-- History & Calendar Subtab -->
+      <div id="dash-sub-history" class="hidden">
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div style="font-weight:700; font-size:14px;">Target Achievements</div>
+            <div class="row-wrap">
+              <button class="btn-secondary btn-sm" id="rng-7" onclick="setHistoryRange(7)">7D</button>
+              <button class="btn-secondary btn-sm" id="rng-30" onclick="setHistoryRange(30)">30D</button>
+              <button class="btn-secondary btn-sm" id="rng-all" onclick="setHistoryRange(999)">All</button>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="stat-tile"><div class="muted">Cal Hit</div><div style="font-size:18px; font-weight:800; color:var(--emerald);" id="statCalHit">0%</div></div>
+            <div class="stat-tile"><div class="muted">Pro Hit</div><div style="font-size:18px; font-weight:800; color:var(--sky);" id="statProHit">0%</div></div>
+            <div class="stat-tile"><div class="muted">Workouts</div><div style="font-size:18px; font-weight:800; color:var(--amber);" id="statWorkDays">0</div></div>
+            <div class="stat-tile"><div class="muted">Best Streak</div><div style="font-size:18px; font-weight:800; color:var(--purple);" id="statBestStreak">1d</div></div>
+          </div>
+          <div style="margin-top:10px;">
+            <button class="btn-secondary btn-sm" onclick="loadSampleHistory()">Load 14-Day Sample History</button>
+          </div>
+        </div>
+
+        <!-- Monthly Calendar -->
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn-secondary btn-sm" onclick="shiftMonth(-1)">‹</button>
+            <strong id="calMonthLabel" style="font-size:14px;">Month Year</strong>
+            <button class="btn-secondary btn-sm" onclick="shiftMonth(1)">›</button>
+          </div>
+          <div class="cal-header"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="row-wrap muted" style="margin-top:10px; font-size:11px;">
+            <span><span class="dot" style="display:inline-block; background:var(--emerald);"></span> Cal Target</span>
+            <span><span class="dot" style="display:inline-block; background:var(--sky);"></span> Protein Target</span>
+            <span><span class="dot" style="display:inline-block; background:var(--amber);"></span> Workout</span>
+          </div>
+          <div id="calDayDetail" class="stat-tile" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Charts -->
+        <div class="card"><div class="card-title">Weight Trend (kg)</div><div class="chart-box"><canvas id="chartWeight"></canvas></div></div>
+        <div class="card"><div class="card-title">Daily Calories vs. Target</div><div class="chart-box"><canvas id="chartCal"></canvas></div></div>
+        <div class="card"><div class="card-title">Daily Protein vs. Target (g)</div><div class="chart-box"><canvas id="chartPro"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FOOD ==================== -->
+    <section id="tab-food" class="hidden">
+      <div class="subtabs">
+        <button class="subtab active" id="subtab-food-log" onclick="switchFoodSubtab('log')">Log & Meals</button>
+        <button class="subtab" id="subtab-food-micros" onclick="switchFoodSubtab('micros')">Macros & Micros</button>
+        <button class="subtab" id="subtab-food-saved" onclick="switchFoodSubtab('saved')">Saved Foods</button>
+      </div>
+
+      <!-- Log & Meals Subtab -->
+      <div id="food-sub-log">
+        <div class="card">
+          <div class="card-title">Log a Meal</div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label>Date</label><input type="date" id="foodDate" /></div>
+            <div><label>Time</label><input type="time" id="foodTime" /></div>
+          </div>
