@@ -616,7 +616,18 @@
       <div id="recompHelpExamples" class="stat-tile small" style="line-height:1.8;"></div>
     </div>
   </div>
+    
+  <!-- Quantity / Unit Clarifier Modal -->
+  <div class="modal-backdrop hidden" id="qtyModal" onclick="if(event.target===this) closeQtyModal()">
+    <div class="modal">
+      <div class="card-title">Specify Quantities & Units <button class="btn-secondary btn-sm" onclick="closeQtyModal()">✕</button></div>
+      <p class="muted" style="margin-bottom:10px;">Some items were missing a unit or amount. Pick them below to calculate accurately:</p>
+      <div id="qtyModalList"></div>
+      <button class="btn-primary btn-full" style="margin-top:10px;" onclick="confirmQtyModal()">Calculate Totals</button>
+    </div>
+  </div>
 
+  
   <div id="toast"></div>
 
   <script>
@@ -918,67 +929,179 @@
       document.getElementById("moodStatusText").textContent = cur ? `Logged: ${cur}/5` : "";
     }
 
+    let _pendingQtyItems = [];
+    let _pendingQtyMode = "offline"; // "offline" or "ai"
+
+    function parsePartQty(part) {
+      const lower = part.toLowerCase().trim();
+      const unitRegex = /(\d+(?:\.\d+)?)\s*(pcs|pc|pieces|piece|nos|no|g|gm|grams|gram|ml|bowl|bowls|cup|cups|tbsp|tsp|slice|slices|scoop|scoops|serving|servings)\b/i;
+      const m = lower.match(unitRegex);
+      if (m) {
+        const rawUnit = m[2].toLowerCase();
+        const normUnit =
+          ["pc", "pcs", "piece", "pieces", "no", "nos"].includes(rawUnit) ? "pcs" :
+          ["g", "gm", "gram", "grams"].includes(rawUnit) ? "g" :
+          rawUnit === "ml" ? "ml" :
+          ["bowl", "bowls"].includes(rawUnit) ? "bowl" :
+          ["cup", "cups"].includes(rawUnit) ? "cup" :
+          ["slice", "slices"].includes(rawUnit) ? "slice" :
+          ["scoop", "scoops"].includes(rawUnit) ? "scoop" :
+          rawUnit;
+        const cleanName = lower.replace(unitRegex, "").replace(/\s+/g, " ").trim();
+        return { raw: part, name: cleanName || lower, qty: parseFloat(m[1]), unit: normUnit, needsClarify: false };
+      }
+      const cleanName = lower.replace(/\d+(\.\d+)?/g, "").trim();
+      return { raw: part, name: cleanName || lower, qty: 1, unit: "pcs", needsClarify: true };
+    }
+
+    function openQtyModal(items, mode) {
+      _pendingQtyItems = items;
+      _pendingQtyMode = mode;
+      const unitOpts = ["pcs", "g", "ml", "bowl", "cup", "slice", "scoop", "tbsp", "serving"];
+      document.getElementById("qtyModalList").innerHTML = items.map((it, i) => `
+        <div class="list-item" style="flex-direction:column; gap:6px;">
+          <div class="list-item-title">${it.raw}</div>
+          <div class="grid-2" style="width:100%;">
+            <div>
+              <label>Amount</label>
+              <input type="number" step="0.1" id="qm-qty-${i}" value="${it.qty}" />
+            </div>
+            <div>
+              <label>Unit</label>
+              <select id="qm-unit-${i}">
+                ${unitOpts.map(u => `<option value="${u}" ${u === it.unit ? "selected" : ""}>${u}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("qtyModal").classList.remove("hidden");
+    }
+
+    window.closeQtyModal = () => document.getElementById("qtyModal").classList.add("hidden");
+
+    window.confirmQtyModal = () => {
+      const updated = _pendingQtyItems.map((it, i) => {
+        const qty = parseFloat(document.getElementById(`qm-qty-${i}`).value) || 1;
+        const unit = document.getElementById(`qm-unit-${i}`).value;
+        return { ...it, qty, unit, raw: `${qty} ${unit} ${it.name}`, needsClarify: false };
+      });
+      closeQtyModal();
+      // Update textarea so user sees the normalized text
+      document.getElementById("foodRawInput").value = updated.map(u => u.raw).join(", ");
+      if (_pendingQtyMode === "ai") runAIFetchWithItems(updated);
+      else runOfflineParseWithItems(updated);
+    };
+
     window.parseFoodLocally = () => {
       const raw = document.getElementById("foodRawInput").value.trim();
       if (!raw) return showToast("Type a meal first!", "error");
-      const combinedDB = [...(window.appState.customFoodDB || []), ...FOOD_DB];
-      const parts = raw.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean);
-      const tot = { cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0, calcium: 0, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 0, mag: 0, zinc: 0, folate: 0 };
-      const chips = [];
-      parts.forEach(part => {
-        const lower = part.toLowerCase();
-        const m = lower.match(/(\d+(\.\d+)?)\s*(g|gm|grams|ml|cup|bowl|slice|scoop)?/);
-        const qty = m ? parseFloat(m[1]) : 1;
-        const unitStr = m && m[3] ? m[3] : "";
-        const item = combinedDB.find(d => (d.keys || []).some(k => lower.includes(k.toLowerCase())));
-        if (item) {
-          const mult = (item.unit === "100g" || item.unit === "100ml")
-            ? (["g", "gm", "grams", "ml"].includes(unitStr) ? qty / 100 : qty) : qty;
-          Object.keys(tot).forEach(k => tot[k] += (item[k] || 0) * mult);
-          chips.push(`${part}${item.isCustom ? " ★" : ""}`);
-        } else {
-          tot.cal += 120; tot.pro += 4; tot.carb += 18; tot.fat += 3;
-          chips.push(`${part} (est.)`);
-        }
-      });
-      fillPreviewFields(tot, chips.join(" • "));
-      showToast("Parsed offline (0 AI calls)!", "success");
+      const parts = raw.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean).map(parsePartQty);
+      if (parts.some(p => p.needsClarify)) return openQtyModal(parts, "offline");
+      runOfflineParseWithItems(parts);
     };
 
-    window.fetchNutritionViaAI = async () => {
+    function runOfflineParseWithItems(items) {
+      const combinedDB = [...(window.appState.customFoodDB || []), ...FOOD_DB];
+      const tot = { cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0, calcium: 0, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 0, mag: 0, zinc: 0, folate: 0 };
+      const chips = [];
+
+      items.forEach(it => {
+        const item = combinedDB.find(d => {
+          const allKeys = [...(d.keys || []), d.name || ""].map(k => k.toLowerCase().trim()).filter(Boolean);
+          return allKeys.some(k => it.name.includes(k) || k.includes(it.name));
+        });
+
+        if (item) {
+          let mult = it.qty;
+          if ((item.unit === "100g" || item.unit === "100ml") && (it.unit === "g" || it.unit === "ml")) {
+            mult = it.qty / 100;
+          }
+          Object.keys(tot).forEach(k => tot[k] += (Number(item[k]) || 0) * mult);
+          chips.push(`${it.qty} ${it.unit} ${item.name}${item.isCustom ? " ★" : ""}`);
+        } else {
+          tot.cal += 120 * it.qty; tot.pro += 4 * it.qty; tot.carb += 18 * it.qty; tot.fat += 3 * it.qty;
+          chips.push(`${it.qty} ${it.unit} ${it.name} (est.)`);
+        }
+      });
+
+      fillPreviewFields(tot, chips.join(" • "));
+      showToast("Parsed offline (0 AI calls)!", "success");
+    }
+
+      window.fetchNutritionViaAI = () => {
       const raw = document.getElementById("foodRawInput").value.trim();
       if (!raw) return showToast("Type a meal first!", "error");
+      if (!window.appState.profile.apiKey) return showToast("Add your Gemini API key in Profile first.", "error");
+      const parts = raw.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean).map(parsePartQty);
+      if (parts.some(p => p.needsClarify)) return openQtyModal(parts, "ai");
+      runAIFetchWithItems(parts);
+    };
+
+    async function runAIFetchWithItems(items) {
       const apiKey = window.appState.profile.apiKey;
-      if (!apiKey) return showToast("Add your Gemini API key in Profile first.", "error");
       const btn = document.getElementById("btnFetchAiNutrition");
       btn.disabled = true; btn.textContent = "Analyzing...";
+      const tot = { cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0, calcium: 0, iron: 0, vitC: 0, vitD: 0, vitB12: 0, potas: 0, mag: 0, zinc: 0, folate: 0 };
+      const chips = [];
+
       try {
-        const prompt = `Estimate total nutrition for: "${raw}". Return strict JSON ONLY with keys: name (string), aliases (array of lowercase strings), unitLabel (string, e.g. "1 serving" or "100g"), cal, pro, carb, fat, fiber, calcium, iron, vitC, vitD, vitB12, potas, mag, zinc, folate (numbers).`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
-        });
-        const data = await res.json();
-        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
-        const customEntry = {
-          id: Date.now(), isCustom: true, name: parsed.name || raw,
-          keys: Array.isArray(parsed.aliases) && parsed.aliases.length ? parsed.aliases : [raw.toLowerCase()],
-          unit: (parsed.unitLabel || "").includes("100g") ? "100g" : (parsed.unitLabel || "").includes("100ml") ? "100ml" : "count",
-          unitLabel: parsed.unitLabel || "1 serving",
-          cal: Number(parsed.cal) || 0, pro: Number(parsed.pro) || 0, carb: Number(parsed.carb) || 0, fat: Number(parsed.fat) || 0,
-          fiber: Number(parsed.fiber) || 0, calcium: Number(parsed.calcium) || 0, iron: Number(parsed.iron) || 0,
-          vitC: Number(parsed.vitC) || 0, vitD: Number(parsed.vitD) || 0, vitB12: Number(parsed.vitB12) || 0,
-          potas: Number(parsed.potas) || 0, mag: Number(parsed.mag) || 0, zinc: Number(parsed.zinc) || 0, folate: Number(parsed.folate) || 0
-        };
-        if (!Array.isArray(window.appState.customFoodDB)) window.appState.customFoodDB = [];
-        window.appState.customFoodDB.unshift(customEntry);
-        saveState(); renderSavedFoods();
-        fillPreviewFields(customEntry, `AI Estimate • Saved to DB ★`);
-        showToast(`Saved "${customEntry.name}" for offline use!`, "success");
+        for (const it of items) {
+          const isPer100 = it.unit === "g" || it.unit === "ml";
+          const baseUnitLabel = isPer100 ? `100${it.unit}` : `1 ${it.unit}`;
+          const prompt = `Provide nutrition for EXACTLY ${baseUnitLabel} of "${it.name}". Do NOT multiply by ${it.qty}. Return strict JSON ONLY with keys: name (string, singular e.g. "Paddu"), aliases (array of lowercase strings), cal, pro, carb, fat, fiber, calcium, iron, vitC, vitD, vitB12, potas, mag, zinc, folate (numbers for ${baseUnitLabel}).`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+          });
+          const data = await res.json();
+          const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+
+          const baseKeys = Array.isArray(parsed.aliases) ? parsed.aliases : [];
+          const mergedKeys = [...new Set([
+            ...baseKeys.map(k => String(k).toLowerCase().trim()),
+            (parsed.name || "").toLowerCase().trim(),
+            it.name.toLowerCase().trim()
+          ].filter(Boolean))];
+
+          const unitEntry = {
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            isCustom: true,
+            name: parsed.name || it.name,
+            keys: mergedKeys,
+            unit: isPer100 ? `100${it.unit}` : "count",
+            unitLabel: baseUnitLabel,
+            cal: Number(parsed.cal) || 0, pro: Number(parsed.pro) || 0, carb: Number(parsed.carb) || 0, fat: Number(parsed.fat) || 0,
+            fiber: Number(parsed.fiber) || 0, calcium: Number(parsed.calcium) || 0, iron: Number(parsed.iron) || 0,
+            vitC: Number(parsed.vitC) || 0, vitD: Number(parsed.vitD) || 0, vitB12: Number(parsed.vitB12) || 0,
+            potas: Number(parsed.potas) || 0, mag: Number(parsed.mag) || 0, zinc: Number(parsed.zinc) || 0, folate: Number(parsed.folate) || 0
+          };
+
+          if (!Array.isArray(window.appState.customFoodDB)) window.appState.customFoodDB = [];
+          // Replace older entry with same name so DB stays clean
+          window.appState.customFoodDB = window.appState.customFoodDB.filter(x => x.name.toLowerCase() !== unitEntry.name.toLowerCase());
+          window.appState.customFoodDB.unshift(unitEntry);
+
+          const mult = isPer100 ? it.qty / 100 : it.qty;
+          Object.keys(tot).forEach(k => tot[k] += (Number(unitEntry[k]) || 0) * mult);
+          chips.push(`${it.qty} ${it.unit} ${unitEntry.name} (saved ${baseUnitLabel} ★)`);
+        }
+
+        saveState();
+        renderSavedFoods();
+        fillPreviewFields(tot, chips.join(" • "));
+        showToast("Saved per-unit to DB & scaled!", "success");
       } catch (err) {
-        console.warn(err); showToast("AI lookup failed — check API key or use offline parse.", "error");
-      } finally { btn.disabled = false; btn.textContent = "Fetch via AI (Auto-Save)"; }
-    };
+        console.warn(err);
+        showToast("AI lookup failed — check API key or use offline parse.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Fetch via AI (Auto-Save)";
+      }
+    }
+
 
     function fillPreviewFields(n, summary) {
       document.getElementById("parsedItemsSummary").textContent = summary;
